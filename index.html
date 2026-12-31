@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Đối chiếu danh sách chăm sóc sức khỏe cán bộ - xã Nhu Gia</title>
+<script>
+/* CHỈ SỬA 01 DÒNG DƯỚI ĐÂY: dán địa chỉ ứng dụng web của Google Apps Script (kết thúc bằng /exec) vào giữa hai dấu ngoặc kép.
+   Tệp này KHÔNG chứa họ tên hay thông tin của bất kỳ ai. Không dán danh sách, mã đơn vị vào đây. */
+window.DIA_CHI = "";
+</script>
+<style>
+:root{--do:#a51c1c;--do2:#7d1212;--nen:#f5f3ef;--chu:#22201d;--mo:#5f5a53;--vien:#d9d3c8;--xanh:#1d6b3f;--vang:#fff6dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:110px}
+header{background:var(--do);color:#fff;padding:16px}
+header small{display:block;opacity:.9;font-size:14px}
+header h1{font-size:20px;line-height:1.3;margin:4px 0 0}
+main{max-width:720px;margin:0 auto;padding:14px}
+.the{background:#fff;border:1px solid var(--vien);border-radius:12px;padding:16px;margin:0 0 14px}
+.the h2{font-size:19px;margin:0 0 4px}
+.the.xong{border-color:var(--xanh);border-width:2px}
+.mo{color:var(--mo);font-size:15px;margin:0}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #a79f92;border-radius:8px;background:#fff;color:var(--chu);min-height:48px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #e6a23c;outline-offset:1px}
+.sai{border-color:#c62828!important;background:#fff2f2}
+.chon{display:grid;gap:8px;margin-top:12px;grid-template-columns:1fr 1fr}
+.chon button{min-height:50px;border:1.5px solid #a79f92;background:#fff;border-radius:8px;font:inherit;font-size:16px;color:var(--chu);padding:8px;cursor:pointer}
+.chon button[aria-pressed=true]{background:var(--xanh);border-color:var(--xanh);color:#fff;font-weight:600}
+.hoi{background:var(--vang);border-radius:8px;padding:8px 10px;font-size:15px;margin:10px 0 0}
+.nut{width:100%;min-height:54px;border:0;border-radius:10px;background:var(--do);color:#fff;font:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.nut:disabled{opacity:.55}
+.nut.phu{background:#fff;color:var(--do2);border:1.5px dashed var(--do)}
+.day{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--vien);padding:10px 14px}
+.day div{max-width:692px;margin:0 auto}
+.day p{margin:0 0 6px;font-size:15px;text-align:center}
+.loi{background:#fdeaea;border:1px solid #c62828;color:#8e1b1b;border-radius:8px;padding:10px 12px;margin:12px 0 0}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.xoa{background:none;border:0;color:var(--do);font:inherit;font-size:15px;text-decoration:underline;padding:8px 0;cursor:pointer}
+[hidden]{display:none!important}
+a{color:var(--do2)}
+</style>
+</head>
+<body>
+<header><small>Ban Xây dựng Đảng Đảng ủy xã Nhu Gia</small><h1>Đối chiếu danh sách chăm sóc sức khỏe cán bộ</h1></header>
+<main id="m">
+ <section class="the" id="vao">
+  <h2>Nhập mã của đơn vị</h2>
+  <p class="mo">Mã gồm 8 ký tự, được gửi riêng cho từng đơn vị.</p>
+  <label for="ma">Mã đơn vị</label>
+  <input id="ma" autocomplete="off" autocapitalize="characters" maxlength="10" style="letter-spacing:.15em;text-transform:uppercase">
+  <div id="loiVao" class="loi" role="alert" hidden></div>
+  <p style="margin:14px 0 0"><button class="nut" id="mo">Mở danh sách</button></p>
+ </section>
+ <div id="ds" hidden>
+  <section class="the"><h2 id="tenDV"></h2><p class="mo" id="hd"></p><p class="hoi" id="daGui" hidden></p></section>
+  <div id="nguoi"></div>
+  <div id="them"></div>
+  <p><button class="nut phu" id="nutThem">+ Thêm người còn thiếu</button></p>
+  <section class="the">
+   <h2>Người đối chiếu</h2>
+   <label for="nb">Họ và tên</label><input id="nb" autocomplete="name">
+   <label for="nbs">Số điện thoại</label><input id="nbs" inputmode="tel" autocomplete="tel">
+  </section>
+ </div>
+ <section class="the xong" id="xong" hidden><h2>Đã nhận kết quả</h2><p id="xongND"></p><p class="mo">Cần sửa: mở lại link, nhập mã và gửi lại.</p></section>
+ <p class="mo" style="text-align:center">Hỗ trợ: <a href="tel:0919038070">0919 038070</a> (đ/c Dũng) hoặc <a href="tel:0939113921">0939 113921</a> (đ/c Vương)</p>
+</main>
+<div class="day" id="day" hidden><div><p id="dem"></p><button class="nut" id="gui">Gửi kết quả</button></div></div>
+<script>
+const $=s=>document.getElementById(s);let D=null,MA="",ban=false,soThem=0;
+function el(t,a={},...c){const e=document.createElement(t);for(const k in a){if(k==="class")e.className=a[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),a[k]);else if(a[k]!==null&&a[k]!==undefined&&a[k]!==false)e.setAttribute(k,a[k])}c.flat().forEach(x=>x!=null&&e.append(x));return e}
+async function goi(o){
+ if(!window.DIA_CHI)throw Error("Trang chưa được nối với Google Sheet. Liên hệ đ/c Dũng, 0919 038070.");
+ let r;try{r=await fetch(window.DIA_CHI,{method:"POST",body:JSON.stringify(o)})}catch(e){throw Error("Không kết nối được. Kiểm tra mạng rồi bấm lại.")}
+ let j;try{j=await r.json()}catch(e){throw Error("Hệ thống chưa trả lời đúng. Bấm lại sau 1 phút, hoặc gọi 0919 038070.")}
+ if(!j.ok)throw Error(j.loi||"Có lỗi, vui lòng thử lại.");return j}
+const TT={NGHI:[["DUNG","Đúng, còn ở đây"],["MAT","Đã từ trần"],["CHUYEN","Đã chuyển nơi khác"],["KHAC","Không đúng / chưa rõ"]],
+ DUONG:[["DUNG","Đúng"],["KHAC","Có thay đổi"]],N4:[["DUNG","Còn sống, đang cư trú"],["MAT","Đã từ trần"],["CHUYEN","Đã chuyển nơi khác"],["KHAC","Chưa rõ"]]};
+const CHUNG=[["DUNG","Ở chi bộ chúng tôi"],["MAT","Đã từ trần"],["CHUYEN","Đã chuyển nơi khác"],["KHONGBIET","Không biết người này"]];
+function o(nhan,k,p={}){const i=el(p.ta?"textarea":"input",{"data-k":k,rows:p.ta?2:null,inputmode:p.im,maxlength:p.ml||200,placeholder:p.ph,autocomplete:"off"});if(p.v)i.value=p.v;return el("label",{},nhan,i)}
+function ch(nhan,k,ds){return el("label",{},nhan,el("select",{"data-k":k},el("option",{value:""},"Chọn"),ds.map(x=>el("option",{value:x},x))))}
+const HT=["Nghỉ hưu đúng tuổi","Nghỉ hưu trước tuổi","Thôi việc","Chưa rõ"];
+function chiTiet(x){const n=x.loai==="NGHI",a=[];
+ if(!x.ns)a.push(o("Năm sinh","ns",{im:"numeric",ml:4}));
+ a.push(o("Số CCCD (12 số)"+(x.coCCCD?" – đã có, chỉ nhập khi cần sửa":""),"cccd",{im:"numeric",ml:15}));
+ if(x.loai!=="DUONG")a.push(o("Số điện thoại"+(x.duoi?" – Ban đang có số đuôi "+x.duoi+", chỉ nhập nếu khác":""),"sdt",{im:"tel",ml:15}));
+ if(n){a.push(el("div",{class:"hai"},ch("Hình thức nghỉ","ht",HT),o("Tháng, năm nghỉ","tn",{ph:"ví dụ 06/2015",ml:20})));
+  a.push(o("Số, ngày, cơ quan ký quyết định nghỉ (nếu còn)","qd"))}
+ return a}
+function theNguoi(x){const ct=el("div",{hidden:""},chiTiet(x)),gc=el("div",{hidden:""},o("Ghi rõ","gc",{ta:1}));
+ const ds=x.chung?CHUNG:TT[x.loai];const c=el("section",{class:"the","data-id":x.id},el("h2",{},x.ten),el("p",{class:"mo"},(x.ns?"Sinh năm "+x.ns+". ":"")+x.cv),x.hoi?el("p",{class:"hoi"},x.hoi):null,
+ el("div",{class:"chon",role:"group","aria-label":"Tình trạng của "+x.ten},ds.map(([v,t])=>el("button",{type:"button","aria-pressed":"false","data-v":v,onclick:e=>{c.dataset.tt=v;c.querySelectorAll(".chon button").forEach(b=>b.setAttribute("aria-pressed",b===e.target));ct.hidden=v!=="DUNG";gc.hidden=v==="KHONGBIET"||(v==="DUNG"&&x.loai==="DUONG");gc.querySelector("label").firstChild.textContent=v==="MAT"?"Thời gian từ trần (nếu biết)":v==="CHUYEN"?"Chuyển đến đâu, khi nào":v==="DUNG"?"Ghi chú (nếu chức vụ ghi ở trên chưa đúng thì sửa ở đây)":"Nội dung cần sửa hoặc lý do";c.classList.add("xong");c.classList.remove("sai");ban=true;dem()}},t))),ct,gc);return c}
+function themNguoi(){soThem++;const c=el("section",{class:"the xong","data-them":"1"},el("h2",{},"Người bổ sung"),o("Họ và tên","ten"),
+ el("div",{class:"hai"},o("Năm sinh","ns",{im:"numeric",ml:4}),o("Tháng, năm nghỉ","tn",{ph:"ví dụ 06/2015",ml:20})),
+ o(D.loai==="N4"?"Danh hiệu, huân chương, cấp hàm":"Chức vụ cao nhất khi nghỉ và nơi công tác","cv",{ta:1}),D.loai==="N4"?o("Nơi cư trú (ấp)","gc"):ch("Hình thức nghỉ","ht",HT),
+ o("Số CCCD (12 số)","cccd",{im:"numeric",ml:15}),o("Số điện thoại","sdt",{im:"tel",ml:15}),D.loai==="N4"?null:o("Số, ngày, cơ quan ký quyết định nghỉ (nếu còn)","qd"),
+ el("button",{class:"xoa",type:"button",onclick:()=>{c.remove();dem()}},"Bỏ người này"));$("them").append(c);ban=true;dem();c.querySelector("input").focus()}
+function dem(){const t=[...document.querySelectorAll("[data-id]")],x=t.filter(e=>e.dataset.tt).length,th=document.querySelectorAll("[data-them]").length;$("dem").textContent=t.length?`Đã đối chiếu ${x}/${t.length} người`+(th?`, thêm ${th} người`:""):(th?`Thêm ${th} người`:"Không có người bổ sung")}
+async function mo(){MA=$("ma").value.replace(/\s/g,"").toUpperCase();$("loiVao").hidden=true;if(MA.length<8){$("loiVao").textContent="Mã gồm 8 ký tự.";$("loiVao").hidden=false;return}
+ $("mo").disabled=true;$("mo").textContent="Đang mở...";
+ try{D=await goi({viec:"mo",ma:MA});$("tenDV").textContent=D.don_vi;
+  $("hd").textContent=D.loai==="AP"?"Chọn tình trạng của từng người, bổ sung thông tin nếu có. Còn thiếu ai từng giữ chức vụ do Huyện ủy (hoặc cao hơn) quản lý, nay đã nghỉ và đang sinh hoạt tại chi bộ thì bấm “Thêm người còn thiếu”. Không ghi người chỉ đủ tuổi Đảng hoặc chỉ là thương binh.":D.loai==="N4"?"Xác nhận từng người và bổ sung người thuộc Nhóm 4 theo hướng dẫn của Thành ủy.":"Xác nhận chức vụ, nhập số CCCD. Có cán bộ đã nghỉ hưu, trước đây thuộc diện Huyện ủy (hoặc cao hơn) quản lý, hoặc nghỉ hưu từ 01/7/2025 thuộc diện Đảng ủy xã quản lý thì bấm “Thêm người còn thiếu”.";
+  if(D.lan_gui){$("daGui").hidden=false;$("daGui").textContent="Đơn vị đã gửi lúc "+D.lan_gui+". Gửi lại thì chọn lại tình trạng từng người; ô để trống sẽ giữ thông tin cũ, người đã bổ sung không cần nhập lại."}
+  $("nguoi").replaceChildren(...D.nguoi.map(theNguoi));$("them").replaceChildren();$("vao").hidden=true;$("xong").hidden=true;$("ds").hidden=false;$("day").hidden=false;dem();scrollTo(0,0)
+ }catch(e){$("loiVao").textContent=e.message;$("loiVao").hidden=false}
+ $("mo").disabled=false;$("mo").textContent="Mở danh sách"}
+function lay(c){const r={};c.querySelectorAll("[data-k]").forEach(i=>{if(!i.closest("[hidden]")||c.dataset.them)r[i.dataset.k]=i.value.trim()});return r}
+function baoLoi(i,t){i.classList.add("sai");i.addEventListener("input",()=>i.classList.remove("sai"),{once:true});i.focus();i.scrollIntoView({block:"center"});$("dem").textContent=t;$("dem").setAttribute("role","alert");return false}
+function kiem(){const thieu=[...document.querySelectorAll("[data-id]")].find(e=>!e.dataset.tt);
+ if(thieu){thieu.classList.add("sai");thieu.scrollIntoView({block:"center"});$("dem").textContent="Còn người chưa chọn tình trạng.";return false}
+ for(const c of document.querySelectorAll("[data-them]")){const t=c.querySelector("[data-k=ten]");if(!t.value.trim())return baoLoi(t,"Nhập họ tên người bổ sung.");const v=c.querySelector("[data-k=cv]");if(!v.value.trim())return baoLoi(v,"Nhập chức vụ khi nghỉ.")}
+ for(const i of document.querySelectorAll("#ds [data-k]")){if(i.closest("[hidden]"))continue;const v=i.value.replace(/[\s.]/g,"");if(!v)continue;
+  if(i.dataset.k==="cccd"&&!/^0\d{11}$/.test(v))return baoLoi(i,"Số CCCD phải đủ 12 số, bắt đầu bằng số 0.");
+  if(i.dataset.k==="sdt"&&!/^0\d{9}$/.test(v))return baoLoi(i,"Số điện thoại phải đủ 10 số.");
+  if(i.dataset.k==="ns"&&!/^(19|20)\d\d$/.test(v))return baoLoi(i,"Năm sinh gồm 4 số.")}
+ if(!$("nb").value.trim())return baoLoi($("nb"),"Nhập họ tên người đối chiếu.");return true}
+async function gui(){if(!kiem())return;const b=$("gui");b.disabled=true;b.textContent="Đang gửi...";
+ try{const r=await goi({viec:"gui",ma:MA,nguoi_bao:$("nb").value.trim(),sdt_bao:$("nbs").value.trim(),
+  nguoi:[...document.querySelectorAll("[data-id]")].map(c=>({id:c.dataset.id,tt:c.dataset.tt,...lay(c)})),them:[...document.querySelectorAll("[data-them]")].map(lay)});
+  ban=false;$("ds").hidden=true;$("day").hidden=true;$("nguoi").replaceChildren();$("them").replaceChildren();$("xong").hidden=false;
+  $("xongND").textContent=`${D.don_vi}: ${r.so} người đối chiếu, ${r.them} người bổ sung, lúc ${r.luc}. Cảm ơn đồng chí.`;scrollTo(0,0)
+ }catch(e){$("dem").textContent="Chưa gửi được. "+e.message}
+ b.disabled=false;b.textContent="Gửi kết quả"}
+$("mo").onclick=mo;$("ma").onkeydown=e=>{if(e.key==="Enter")mo()};$("nutThem").onclick=themNguoi;$("gui").onclick=gui;
+addEventListener("beforeunload",e=>{if(ban)e.preventDefault()});
+const h=new URLSearchParams(location.hash.slice(1)).get("ma");if(h){$("ma").value=h;history.replaceState(null,"",location.pathname);mo()}
+</script>
+</body>
+</html>
