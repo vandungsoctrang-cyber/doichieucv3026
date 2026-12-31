@@ -15,8 +15,19 @@ window.DIA_CHI = "https://script.google.com/macros/s/AKfycbxGzq4iV52fzgrSL90mbGf
 body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:40px}
 header{background:var(--do);color:#fff;padding:14px 16px}
 header div,main{max-width:720px;margin:0 auto}
-header small{display:block;font-size:14px}
-header h1{font-size:20px;line-height:1.3;margin:4px 0 0}
+header{text-align:center}
+header .cq{font-size:19px;font-weight:800;line-height:1.3;letter-spacing:.02em;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid rgba(255,255,255,.45);text-wrap:balance}
+header h1{font-size:18px;line-height:1.35;margin:0 0 4px;text-wrap:balance}
+header .cc{font-size:15px;line-height:1.4;margin:0;text-wrap:pretty}
+.hang{border:1px solid var(--vien);border-radius:10px;padding:12px;margin:10px 0 0}
+.hang.bo{background:#f3f1ed}
+.hang.bo b.t{text-decoration:line-through}
+.hang p{margin:0}
+.hang .lk{padding:6px 0 0}
+.tt{display:flex;gap:6px;font-size:11.5px;text-align:center;line-height:1.35;margin:0 0 14px}
+.tt p{margin:0}.tt div{flex:1;min-width:0}.tt div+div{flex:1.15}.tt div+div p{white-space:nowrap}
+.tt.n4{flex-direction:column-reverse;font-size:13px}
+@media(min-width:560px){.tt,.tt.n4{font-size:15px;flex-direction:row}}
 main{padding:14px}
 .the{background:#fff;border:1px solid var(--vien);border-radius:12px;padding:16px;margin:0 0 14px}
 h2{font-size:20px;line-height:1.35;margin:0 0 4px}
@@ -53,7 +64,7 @@ a{color:var(--do2)}
 </style>
 </head>
 <body>
-<header><div><small>Ban Xây dựng Đảng Đảng ủy xã Nhu Gia</small><h1>Rà soát, đối chiếu thông tin cán bộ để thống kê, báo cáo cấp trên</h1></div></header>
+<header><div><p class="cq">BAN XÂY DỰNG ĐẢNG ĐẢNG ỦY XÃ NHU GIA</p><h1>Rà soát, đối chiếu thông tin cán bộ để thống kê, báo cáo cấp trên</h1><p class="cc">Phục vụ công tác bảo vệ, chăm sóc sức khỏe cán bộ theo Hướng dẫn số 12-HD/BTCTW, ngày 10/12/2026 của Ban Tổ chức Trung ương; thực hiện Công văn số 208-CV/BXDĐ, ngày 31/12/2026 của Ban Xây dựng Đảng</p></div></header>
 <main>
  <div id="m"></div>
  <p class="hotro kin">Gặp vấn đề khó khăn, vướng mắc cần hỗ trợ liên hệ đ/c Nguyễn Văn Dũng, Phó Trưởng ban Xây dựng Đảng Đảng ủy xã Nhu Gia (SĐT/Zalo: <a href="tel:0919038070" style="white-space:nowrap">0919 038070</a>)</p>
@@ -75,15 +86,33 @@ function nutLam(chu,viec,lop="nut"){const l=el("div",{class:"loi",role:"alert",h
 function buocMa(){const i=el("input",{value:hash,maxlength:10,autocomplete:"off",autocapitalize:"characters",style:"letter-spacing:.15em;text-transform:uppercase"}),t=el("input",{type:"checkbox"});
  hien(LUUY(),el("section",{class:"the"},el("h2",{},"Mở danh sách của đơn vị"),khung("Mã đơn vị (8 ký tự, gửi riêng cho từng đơn vị)",i,1),
  el("label",{class:"tick"},t,el("span",{},"Tôi đã đọc nội dung lưu ý ở trên.",sao())),
- nutLam("Bắt đầu đối chiếu",async()=>{MA=i.value.replace(/\s/g,"").toUpperCase();if(MA.length<8)throw Error("Mã gồm 8 ký tự.");if(!t.checked)throw Error("Đánh dấu vào ô đã đọc nội dung lưu ý.");D=await goi({viec:"mo"});D.phieu?phieu():buocNguoi(Math.max(0,D.nguoi.findIndex(x=>!x.tt)),D.nguoi.every(x=>x.tt))}),
- el("p",{class:"mo",style:"margin-top:12px"},"Hạn hoàn thành: 14 giờ, ngày 03/01/2027. Thông tin được lưu sau từng người, có thể dừng và mở lại để làm tiếp.")))}
-function tienDo(n,chu){const T=D.nguoi.length+2;return el("div",{},el("p",{class:"mo",style:"margin:0"},D.don_vi+" – "+chu),el("div",{class:"thanh"},el("i",{style:`width:${Math.round(n/T*100)}%`})))}
+ nutLam("Bắt đầu đối chiếu",async()=>{MA=i.value.replace(/\s/g,"").toUpperCase();if(MA.length<8)throw Error("Mã gồm 8 ký tự.");if(!t.checked)throw Error("Đánh dấu vào ô đã đọc nội dung lưu ý.");D=await goi({viec:"mo"});D.phieu?phieu():buocDS()}),
+ el("p",{class:"mo",style:"margin-top:12px"},"Hạn hoàn thành: 14 giờ, ngày 03/01/2027. Thông tin được lưu sau từng bước, có thể dừng và mở lại để làm tiếp.")))}
+const giu=()=>D.nguoi.filter(x=>!BO[x.tt]).concat(D.them);
+function tienDo(b,chu,p){const T=["1. Danh sách","2. Thông tin","3. Xác nhận"];return el("div",{class:"kin"},el("p",{class:"mo",style:"margin:0"},el("b",{},D.don_vi)),el("p",{class:"mo",style:"margin:0"},T.map((t,i)=>[i?"  ›  ":"",i+1===b?el("b",{style:"color:var(--do2)"},t):t]),chu?" – "+chu:""),el("div",{class:"thanh"},el("i",{style:`width:${p}%`})))}
+
+/* ---- Bước 1: xem cả danh sách, bỏ người không đúng, thêm người còn thiếu ---- */
+const BO={MAT:"Đã từ trần",CHUYEN:"Đã chuyển nơi khác",KHAC:"Không đúng đối tượng hoặc không còn công tác",KHONGBIET:"Không biết người này"};
+const GC={MAT:"Thời gian từ trần (không rõ thì ghi “không rõ”)",CHUYEN:"Chuyển đến đâu, thời gian nào",KHAC:"Ghi rõ lý do"};
+function buocDS(mo,sua){const n4=D.loai==="N4",cq=D.loai==="CQ",n=giu().length;
+ const hang=(x,i)=>{const bo=BO[x.tt],h=el("div",{class:"hang"+(bo?" bo":"")},el("p",{},(i+1)+". ",el("b",{class:"t"},x.ten),x.ns?" – sinh năm "+x.ns:"",x.bs?" (đơn vị bổ sung)":""),el("p",{class:"mo"},x.cv));
+  if(x.chung&&!x.tt)h.append(el("p",{class:"luuy",style:"margin:8px 0 0;padding:8px 10px"},"Chưa rõ hiện sinh hoạt ở chi bộ nào. Không thuộc chi bộ thì bấm “Bỏ ra”."));
+  if(bo){h.append(el("p",{},el("b",{},"Đã bỏ ra: "),bo+(x.gc?" – "+x.gc:"")),...nutLam("Đưa lại vào danh sách",async()=>{const r=await goi({viec:"khoiphuc",id:x.id});D.nguoi[D.nguoi.indexOf(x)]=r.nguoi;buocDS()},"lk"));return h}
+  if(sua===x.id){const s=el("select",{onchange:()=>{k.hidden=!GC[s.value];nh.textContent=GC[s.value]||""}},el("option",{value:""},"Chọn lý do"),Object.keys(BO).filter(v=>v!=="KHONGBIET"||x.chung).map(v=>el("option",{value:v},BO[v]))),g=o("gc",{ta:1}),nh=el("span"),k=el("div",{hidden:""},el("label",{},nh,sao(),g));
+   h.append(khung("Lý do bỏ người này ra",s,1),k,...nutLam("Bỏ ra khỏi danh sách",async()=>{if(!s.value)throw Error("Chọn lý do.");const r=await goi({viec:"luu",id:x.id,tt:s.value,gc:g.value});D.nguoi[D.nguoi.indexOf(x)]=r.nguoi;D.phieu=null;buocDS()}),el("button",{class:"lk",type:"button",onclick:()=>buocDS()},"Không bỏ, giữ lại"))}
+  else h.append(x.bs?el("div",{},nutLam("Bỏ ra",async()=>{D.them=(await goi({viec:"xoathem",id:x.id})).them;D.phieu=null;buocDS()},"lk")):el("button",{class:"lk",type:"button",onclick:()=>buocDS(0,x.id)},"Bỏ ra"));
+  return h};
+ const s=el("section",{class:"the"},el("h2",{},`Danh sách của đơn vị: ${n} người`),el("p",{},"Đồng chí xem đã đủ và đúng người chưa. Người không đúng thì bấm “Bỏ ra”; còn thiếu thì bấm “Thêm người”. Danh sách đúng rồi mới nhập thông tin từng người."),
+  D.nguoi.concat(D.them).map(hang));
+ const dk=n4?"Người cư trú tại xã là: cán bộ lão thành cách mạng; tiền khởi nghĩa; Bà mẹ Việt Nam Anh hùng; Anh hùng Lực lượng vũ trang nhân dân; Anh hùng Lao động; Nhà giáo, Thầy thuốc, Nghệ sĩ, Nghệ nhân Nhân dân; người được tặng Huân chương Hồ Chí Minh, Huân chương Độc lập; sĩ quan cấp tướng nghỉ hưu; cán bộ cấp vụ trở lên của cơ quan Trung ương nghỉ hưu.":"Cán bộ nghỉ hưu đang sinh hoạt tại đơn vị, thuộc một trong hai trường hợp: nghỉ hưu trước 01/7/2025 và khi nghỉ do Ban Thường vụ Huyện ủy hoặc cấp cao hơn quản lý; hoặc nghỉ hưu từ 01/7/2025 và do Ban Thường vụ Đảng ủy xã quản lý. Không thêm người chỉ đủ tuổi Đảng, thương binh, bệnh binh hoặc cán bộ đang công tác ở ấp.";
+ let f=null;
+ if(mo){f=el("section",{class:"the"},el("h2",{},"Thêm người còn thiếu"),el("p",{class:"mo"},dk),khung("Họ và tên",o("ten",{ml:80}),1),khung("Năm sinh",o("ns",{im:"numeric",ml:4}),1),khung(n4?"Danh hiệu, huân chương hoặc cấp hàm":"Chức vụ cao nhất khi nghỉ và nơi công tác",o("cv",{ta:1}),1),n4&&khung("Nơi cư trú (ấp)",o("gc"),1),
+   nutLam("Thêm vào danh sách",async()=>{D.them=(await goi({viec:"them",...lay(f)})).them;D.phieu=null;ban=false;buocDS()}),el("button",{class:"lk",type:"button",onclick:()=>{ban=false;buocDS()}},"Hủy, không thêm"));f.addEventListener("input",()=>ban=true)}
+ else s.append(el("button",{class:"nut phu",type:"button",onclick:()=>buocDS(1)},"+ Thêm người"),el("button",{class:"nut",type:"button",disabled:!!sua,onclick:()=>{const G=giu(),i=G.findIndex(x=>!x.xong);!G.length||i<0?buocXacNhan():buocNguoi(i)}},n?"Danh sách đã đủ và đúng, nhập thông tin":"Đơn vị không có ai, sang bước xác nhận"));
+ const y=scrollY;hien(tienDo(1,"",10),mo?f:s);if(!mo&&(sua||buocDS.da))scrollTo(0,y);buocDS.da=!mo}
 
 /* ---- Thông tin bắt buộc của một người ---- */
-const TT={NGHI:[["DUNG","Đúng, còn ở chi bộ"],["MAT","Đã từ trần"],["CHUYEN","Đã chuyển nơi khác"],["KHAC","Không đúng"]],DUONG:[["DUNG","Đúng"],["KHAC","Có thay đổi"]],N4:[["DUNG","Còn sống, cư trú tại xã"],["MAT","Đã từ trần"],["CHUYEN","Đã chuyển nơi khác"],["KHAC","Không đúng"]]};
-const CHUNG=[["DUNG","Ở chi bộ chúng tôi"],["MAT","Đã từ trần"],["CHUYEN","Đã chuyển nơi khác"],["KHONGBIET","Không biết người này"]];
-const NHAN={DUNG:"Đúng",MAT:"Đã từ trần",CHUYEN:"Đã chuyển nơi khác",KHAC:"Cần sửa",KHONGBIET:"Không biết",THEM:"Bổ sung"};
-const GC={MAT:"Thời gian từ trần (không rõ thì ghi “không rõ”)",CHUYEN:"Chuyển đến đâu, thời gian nào",KHAC:"Nội dung không đúng, cần sửa thế nào"};
+const NHAN={DUNG:"Đúng",MAT:"Bỏ ra: đã từ trần",CHUYEN:"Bỏ ra: đã chuyển nơi khác",KHAC:"Bỏ ra",KHONGBIET:"Bỏ ra: không biết người này",THEM:"Bổ sung"};
 function chiTiet(x){const g=[],lt=o("nocccd",{ta:1,v:x.nocccd,ph:"ví dụ: đang điều trị ở bệnh viện, người nhà sẽ báo ngày 02/01"}),kl=el("div",{hidden:!x.nocccd&&""},khung("Lý do chưa có số CCCD",lt,1)),
  tk=el("input",{type:"checkbox",checked:!!x.nocccd,onchange:()=>{kl.hidden=!tk.checked;if(!tk.checked)lt.value="";else c.value=""}}),c=o("cccd",{im:"numeric",ml:15,ph:"12 số"});
  g.push(khung("Năm sinh (theo CCCD)",o("ns",{im:"numeric",ml:4,v:x.nsb||x.ns}),1));
@@ -95,25 +124,13 @@ function chiTiet(x){const g=[],lt=o("nocccd",{ta:1,v:x.nocccd,ph:"ví dụ: đan
  return g}
 function lay(c){const r={};c.querySelectorAll("[data-k]").forEach(i=>{if(!i.closest("[hidden]"))r[i.dataset.k]=i.value.trim()});return r}
 
-/* ---- Từng người, xong người này mới sang người sau ---- */
-function buocNguoi(i,xong){if(xong||i>=D.nguoi.length)return buocThem();const x=D.nguoi[i];let tt=x.tt;
- const ct=el("div",{hidden:tt!=="DUNG"&&""},chiTiet(x)),gi=o("gc",{ta:1,v:x.gc}),gl=el("span"),g=el("div",{hidden:!GC[tt]&&""},el("label",{},gl,sao(),gi)),
- gp=el("div",{hidden:!(tt==="DUNG"&&x.loai!=="DUONG")&&""},khung("Ghi chú (chức vụ ghi ở trên chưa đúng thì sửa ở đây)",o("gc",{ta:1,v:tt==="DUNG"?x.gc:""})));gl.textContent=GC[tt]||"";
- const ch=el("div",{class:"chon",role:"group","aria-label":"Tình trạng"},(x.chung?CHUNG:TT[x.loai]).map(([v,t])=>el("button",{type:"button","aria-pressed":String(v===tt),onclick:e=>{tt=v;ban=true;ch.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===e.currentTarget));ct.hidden=v!=="DUNG";g.hidden=!GC[v];gl.textContent=GC[v]||"";gp.hidden=!(v==="DUNG"&&x.loai!=="DUONG")}},t)));
- const s=el("section",{class:"the"},el("h2",{},x.ten),el("p",{},(x.ns?"Sinh năm "+x.ns+". ":"")+x.cv),x.hoi&&el("p",{class:"luuy",style:"margin:8px 0 0"},x.hoi),el("h3",{},"Thông tin trên có đúng không?",sao()),ch,ct,gp,g,
- nutLam(i+1<D.nguoi.length?"Lưu và sang người tiếp theo":"Lưu và tiếp tục",async()=>{if(!tt)throw Error("Chọn tình trạng của người này trước.");const r=await goi({viec:"luu",id:x.id,tt,...lay(s)});D.nguoi[i]=r.nguoi;D.phieu=null;ban=false;buocNguoi(i+1)}),
- i>0&&el("button",{class:"lk",type:"button",onclick:()=>buocNguoi(i-1)},"Quay lại người trước"));
- hien(tienDo(i,`người ${i+1}/${D.nguoi.length}`),s)}
-
-/* ---- Bổ sung người còn thiếu: bắt buộc trả lời ---- */
-function buocThem(mo){const n4=D.loai==="N4",ds=D.them.map(x=>el("p",{},el("b",{},x.ten),", sinh năm "+x.ns+", "+x.cv+". ",el("button",{class:"lk",type:"button",style:"padding:0",onclick:async e=>{if(!confirm("Bỏ "+x.ten+" khỏi phần bổ sung?"))return;e.target.disabled=true;try{D.them=(await goi({viec:"xoathem",id:x.id})).them;buocThem()}catch(l){alert(l.message);e.target.disabled=false}}},"Bỏ")));
- const s=el("section",{class:"the"},el("h2",{},n4?"Còn người có công thuộc Nhóm 4 nào chưa có tên không?":"Còn cán bộ nghỉ hưu nào chưa có tên không?"),
- el("p",{},n4?"Nhóm 4: cán bộ lão thành cách mạng; tiền khởi nghĩa; Bà mẹ Việt Nam Anh hùng; Anh hùng Lực lượng vũ trang nhân dân; Anh hùng Lao động; Nhà giáo, Thầy thuốc, Nghệ sĩ, Nghệ nhân Nhân dân; người được tặng Huân chương Hồ Chí Minh, Huân chương Độc lập; sĩ quan cấp tướng nghỉ hưu; cán bộ cấp vụ trở lên của cơ quan Trung ương nghỉ hưu, cư trú tại xã.":"Chỉ bổ sung người đang sinh hoạt tại đơn vị, thuộc một trong hai trường hợp: nghỉ hưu trước 01/7/2025 và khi nghỉ do Ban Thường vụ Huyện ủy hoặc cấp cao hơn quản lý; hoặc nghỉ hưu từ 01/7/2025 và do Ban Thường vụ Đảng ủy xã quản lý."),
- !n4&&el("p",{class:"mo"},"Không bổ sung người chỉ đủ tuổi Đảng, thương binh, bệnh binh hoặc cán bộ đang công tác ở ấp."),ds.length?[el("h3",{},"Đã bổ sung "+ds.length+" người"),ds]:null);
- if(mo){const x={loai:n4?"N4":"NGHI"},f=el("div",{},el("h3",{},"Người bổ sung"),khung("Họ và tên",o("ten",{ml:80}),1),khung(n4?"Danh hiệu, huân chương hoặc cấp hàm":"Chức vụ cao nhất khi nghỉ và nơi công tác",o("cv",{ta:1}),1),n4&&khung("Nơi cư trú (ấp)",o("gc"),1),chiTiet(x));
-  s.append(f,...nutLam("Lưu người này",async()=>{D.them=(await goi({viec:"them",...lay(f)})).them;D.phieu=null;ban=false;buocThem()}),el("button",{class:"lk",type:"button",onclick:()=>{ban=false;buocThem()}},"Hủy, không thêm người này"));f.addEventListener("input",()=>ban=true)}
- else s.append(el("button",{class:"nut phu",type:"button",onclick:()=>buocThem(1)},ds.length?"Thêm người khác":"Còn, bổ sung thêm người"),el("button",{class:"nut",type:"button",onclick:buocXacNhan},"Không còn ai, sang bước xác nhận"),D.nguoi.length&&el("button",{class:"lk",type:"button",onclick:()=>buocNguoi(D.nguoi.length-1)},"Quay lại người trước"));
- hien(tienDo(D.nguoi.length,"bổ sung người còn thiếu"),s)}
+/* ---- Bước 2: thông tin bắt buộc, xong người này mới sang người sau ---- */
+function buocNguoi(i){const G=giu();buocDS.da=false;if(i>=G.length)return buocXacNhan();const x=G[i],
+ s=el("section",{class:"the"},el("h2",{},x.ten),el("p",{},(x.ns?"Sinh năm "+x.ns+". ":"")+x.cv),x.hoi&&!x.chung&&el("p",{class:"luuy",style:"margin:8px 0 0"},x.hoi),el("p",{class:"mo",style:"margin-top:8px"},"Ô có dấu ",el("span",{class:"bb"},"*")," bắt buộc nhập đủ mới sang được người tiếp theo."),
+ chiTiet(x),khung("Ghi chú (chức vụ ghi ở trên chưa đúng thì sửa ở đây)",o("gc",{ta:1,v:x.gc})),
+ nutLam(i+1<G.length?"Lưu và sang người tiếp theo":"Lưu và sang bước xác nhận",async()=>{const r=await goi({viec:"luu",id:x.id,tt:x.bs?"THEM":"DUNG",...lay(s)}),A=x.bs?D.them:D.nguoi;A[A.indexOf(x)]=r.nguoi;D.phieu=null;ban=false;buocNguoi(i+1)}),
+ i>0&&el("button",{class:"lk",type:"button",onclick:()=>buocNguoi(i-1)},"Quay lại người trước"),el("div",{},el("button",{class:"lk",type:"button",onclick:()=>{ban=false;buocDS()}},"Xem lại danh sách, thêm hoặc bỏ người")));
+ s.addEventListener("input",()=>ban=true);hien(tienDo(2,`người ${i+1}/${G.length}`,15+Math.round(70*i/G.length)),s)}
 
 /* ---- Bảng tóm tắt, ký xác nhận ---- */
 function bangTT(){return el("table",{},el("thead",{},el("tr",{},["TT","Họ và tên, chức vụ","Kết quả"].map(t=>el("th",{style:t==="TT"&&"white-space:nowrap"},t)))),el("tbody",{},D.nguoi.concat(D.them).map((x,i)=>el("tr",{},el("td",{},String(i+1)),el("td",{},el("b",{},x.ten)," ("+(x.nsb||x.ns||"?")+")",el("br"),x.cv),el("td",{},el("b",{},NHAN[x.tt]||""),x.tt==="DUNG"||x.tt==="THEM"?[el("br"),x.cccd?"CCCD: số đuôi "+x.cccd:"Chưa có CCCD: "+x.nocccd,x.ht?[el("br"),x.ht+", "+x.tn]:null]:null,x.gc?[el("br"),x.gc]:null)))))}
@@ -125,21 +142,21 @@ function khungKy(){const c=el("canvas",{width:600,height:200,"aria-label":"Khung
  return {c,xoa(){P=[];k.clearRect(0,0,600,200)},lay:()=>P.filter(x=>x[0]==="L").length<12?"":P.slice(0,3500).join(" ")}}
 function buocXacNhan(){const K=khungKy(),N=[...D.xn.map((x,i)=>[String(i),x.ten+", "+x.cv]),["K","Người khác được cấp ủy phân công"]],ten=o("t",{ml:80}),cv=o("c",{ml:120}),khac=el("div",{hidden:""},khung("Họ và tên",ten,1),khung("Chức vụ",cv,1)),
  s=el("select",{onchange:()=>khac.hidden=s.value!=="K"},el("option",{value:""},"Chọn"),N.map(([v,t])=>el("option",{value:v},t))),sd=o("s",{im:"tel",ml:15}),ck=el("input",{type:"checkbox"});
- hien(tienDo(D.nguoi.length+1,"xác nhận phiếu"),LUUY(),el("section",{class:"the"},el("h2",{},"Kiểm tra lại kết quả"),bangTT(),el("button",{class:"lk",type:"button",onclick:()=>D.nguoi.length?buocNguoi(0):buocThem()},"Sửa lại thông tin")),
+ hien(tienDo(3,"",90),LUUY(),el("section",{class:"the"},el("h2",{},"Kiểm tra lại kết quả"),bangTT(),el("button",{class:"lk",type:"button",onclick:()=>buocDS()},"Sửa lại danh sách, thông tin")),
  el("section",{class:"the"},el("h2",{},"Người xác nhận phiếu"),el("p",{class:"mo"},"Bí thư, phó bí thư hoặc người được cấp ủy phân công trực tiếp xác nhận."),khung("Đồng chí là",s,1),khac,khung("Số điện thoại đang dùng Zalo",sd,1),
  el("label",{style:"margin-bottom:0"},"Ký tên bằng ngón tay vào khung",sao()),K.c,el("button",{class:"lk",type:"button",onclick:K.xoa},"Xóa, ký lại"),
- el("label",{class:"tick"},ck,el("span",{},"Tôi là người có tên ở trên, đã đối chiếu từng người, chịu trách nhiệm về thông tin đã cung cấp và xác nhận đơn vị không còn người nào khác thuộc diện rà soát.",sao())),
+ el("label",{class:"tick"},ck,el("span",{},"Tôi là người có tên ở trên, đã đối chiếu từng người, chịu trách nhiệm về thông tin đã cung cấp và xác nhận danh sách của đơn vị đã đủ và đúng người.",sao())),
  nutLam("Xác nhận và gửi phiếu",async()=>{if(!s.value)throw Error("Chọn người xác nhận.");const p=s.value==="K"?{ten:ten.value.trim(),cv:cv.value.trim()}:D.xn[s.value];if(!/^0\d{9}$/.test(sd.value.replace(/[\s.]/g,"")))throw Error("Nhập số điện thoại người xác nhận đủ 10 số.");const ky=K.lay();if(!ky)throw Error("Ký tên vào khung chữ ký.");if(!ck.checked)throw Error("Đánh dấu vào phần cam kết.");
   D=await goi({viec:"xacnhan",nguoi_bao:p.ten,cv_bao:p.cv,sdt_bao:sd.value,ky,cam_ket:true,het_nguoi:true});ban=false;phieu(1)})))}
 
 /* ---- Phiếu điện tử ---- */
-function phieu(moi){const p=D.phieu,ns="http://www.w3.org/2000/svg",g=document.createElementNS(ns,"svg"),d=document.createElementNS(ns,"path");g.setAttribute("viewBox","0 0 600 200");g.setAttribute("style","width:240px;height:80px;display:block");d.setAttribute("d",/^[ML\d ]+$/.test(p.ky)?p.ky:"");d.setAttribute("fill","none");d.setAttribute("stroke","#12307a");d.setAttribute("stroke-width","4");g.append(d);
+function phieu(moi){const p=D.phieu,n4=D.loai==="N4",dv=D.don_vi.replace(/ \(.*/,"").toUpperCase(),ng=p.luc.split(" ")[1].split("/"),ns="http://www.w3.org/2000/svg",g=document.createElementNS(ns,"svg"),d=document.createElementNS(ns,"path");g.setAttribute("viewBox","0 0 600 200");g.setAttribute("style","width:240px;height:80px;display:block");d.setAttribute("d",/^[ML\d ]+$/.test(p.ky)?p.ky:"");d.setAttribute("fill","none");d.setAttribute("stroke","#12307a");d.setAttribute("stroke-width","4");g.append(d);
  const tin=`Tôi là ${p.nguoi}, ${p.cv}. Tôi xác nhận phiếu đối chiếu CV 3026 của ${D.don_vi}, mã phiếu ${p.ma}, lúc ${p.luc}.`,bao=el("p",{class:"mo",role:"status"});
  hien(el("section",{class:"the kin",style:"border:2px solid var(--xanh)"},el("h2",{},moi?"Đã nhận phiếu. Còn 01 bước cuối":"Đơn vị đã xác nhận phiếu"),el("p",{},"Gửi tin xác nhận từ Zalo của chính đồng chí cho đ/c Nguyễn Văn Dũng, để Ban đối chiếu đúng người xác nhận."),
  el("div",{class:"luuy",style:"margin:0"},tin),el("button",{class:"nut xanh",type:"button",onclick:async()=>{try{await navigator.clipboard.writeText(tin);bao.textContent="Đã sao chép. Dán vào khung chat Zalo rồi bấm gửi."}catch(e){bao.textContent="Không sao chép được tự động. Đồng chí giữ tay vào nội dung trên để sao chép."}open("https://zalo.me/0919038070","_blank","noopener")}},"Sao chép tin và mở Zalo đ/c Dũng"),bao),
- el("section",{class:"the"},el("p",{style:"text-align:center;margin:0"},"ĐẢNG ỦY XÃ NHU GIA"),el("p",{style:"text-align:center"},el("b",{},D.don_vi.toUpperCase())),el("h2",{style:"text-align:center"},"PHIẾU XÁC NHẬN KẾT QUẢ ĐỐI CHIẾU"),el("p",{style:"text-align:center"},"(Phục vụ thống kê theo Công văn số 3026-CV/BTCTU; chưa phải danh sách hưởng chế độ)"),bangTT(),
+ el("section",{class:"the"},el("div",{class:n4?"tt n4":"tt"},el("div",{},el("p",{},n4?"ỦY BAN NHÂN DÂN":"ĐẢNG ỦY XÃ NHU GIA"),n4&&el("p",{},"XÃ NHU GIA"),el("p",{},el("b",{},dv)),!n4&&el("p",{},"*")),el("div",{},el("p",{},el("b",{style:n4?"":"border-bottom:1px solid;padding-bottom:2px"},n4?"CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM":"ĐẢNG CỘNG SẢN VIỆT NAM")),n4&&el("p",{},el("b",{style:"border-bottom:1px solid"},"Độc lập - Tự do - Hạnh phúc")),el("p",{style:"margin-top:6px"},el("i",{},`Nhu Gia, ngày ${ng[0]} tháng ${ng[1]} năm ${ng[2]}`)))),el("h2",{style:"text-align:center"},"PHIẾU XÁC NHẬN"),el("p",{style:"text-align:center"},el("b",{},"Kết quả rà soát, đối chiếu thông tin cán bộ")),el("p",{style:"text-align:center"},"(Thực hiện Công văn số 208-CV/BXDĐ, ngày 31/12/2026; phục vụ thống kê, chưa phải danh sách hưởng chế độ)"),bangTT(),
  el("h3",{},"Người xác nhận"),el("p",{},el("b",{},p.nguoi),", "+p.cv,el("br"),"Điện thoại: "+p.sdt,el("br"),"Thời gian: "+p.luc),g,el("p",{style:"margin-top:10px"},"Mã phiếu: ",el("span",{class:"ma"},p.ma))),
- el("div",{class:"kin"},el("button",{class:"nut phu",type:"button",onclick:()=>print()},"Lưu PDF hoặc in phiếu"),el("button",{class:"lk",type:"button",onclick:()=>{if(confirm("Sửa thông tin thì phải ký xác nhận lại. Tiếp tục?"))D.nguoi.length?buocNguoi(0):buocThem()}},"Cần sửa thông tin")))}
+ el("div",{class:"kin"},el("button",{class:"nut phu",type:"button",onclick:()=>print()},"Lưu PDF hoặc in phiếu"),el("button",{class:"lk",type:"button",onclick:()=>{if(confirm("Sửa thông tin thì phải ký xác nhận lại. Tiếp tục?"))buocDS()}},"Cần sửa thông tin")))}
 addEventListener("beforeunload",e=>{if(ban)e.preventDefault()});
 hash=(new URLSearchParams(location.hash.slice(1)).get("ma")||"").toUpperCase();if(hash)history.replaceState(null,"",location.pathname);buocMa();
 </script>
