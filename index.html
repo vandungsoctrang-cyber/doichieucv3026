@@ -85,7 +85,7 @@ function o(k,p={}){return el(p.ta?"textarea":"input",{"data-k":k,rows:p.ta&&2,in
 function nutLam(chu,viec,lop="nut"){const l=el("div",{class:"loi",role:"alert",hidden:""}),b=el("button",{class:lop,type:"button",onclick:async()=>{l.hidden=true;b.disabled=true;const c=b.textContent;b.textContent="Đang lưu...";try{await viec()}catch(e){l.textContent=e.message;l.hidden=false;l.scrollIntoView({block:"center"})}b.disabled=false;b.textContent=c}},chu);return [l,b]}
 
 /* ---- Mở từ mã QR, link trong công văn: chọn đơn vị, tự nhận mã ---- */
-let VB="";const HAN="Hạn hoàn thành: 14 giờ, ngày 03/01/2027. ";
+let VB="";const HAN="Hạn hoàn thành: trước 14 giờ, ngày 03/01/2027. ";
 function nho(){try{localStorage.setItem("dc3026",JSON.stringify({ma:MA,dv:D.don_vi}))}catch(e){}}
 function quen(){try{localStorage.removeItem("dc3026")}catch(e){}}
 function daNho(){try{const x=JSON.parse(localStorage.getItem("dc3026"));return x&&x.ma?x:null}catch(e){return null}}
@@ -109,7 +109,7 @@ function buocMa(){const i=el("input",{value:hash,maxlength:10,autocomplete:"off"
  hien(LUUY(),el("section",{class:"the"},el("h2",{},"Mở danh sách bằng mã đơn vị"),khung("Mã đơn vị (8 ký tự)",i,1),
  el("label",{class:"tick"},t,el("span",{},"Tôi đã đọc nội dung lưu ý ở trên và giữ kín thông tin cá nhân của cán bộ.",sao())),
  nutLam("Bắt đầu đối chiếu",async()=>{MA=i.value.replace(/\s/g,"").toUpperCase();if(MA.length<8)throw Error("Mã gồm 8 ký tự.");if(!t.checked)throw Error("Đánh dấu vào ô đã đọc nội dung lưu ý.");D=await goi({viec:"mo"});nho();D.phieu?phieu():buocDS()}),VB&&el("button",{class:"lk",type:"button",onclick:()=>buocNhan()},"Chưa có mã, quay lại chọn đơn vị"),!VB&&el("button",{class:"lk",type:"button",onclick:()=>buocVB()},"Chưa có mã đơn vị"),
- el("p",{class:"mo",style:"margin-top:12px"},"Hạn hoàn thành: 14 giờ, ngày 03/01/2027. Thông tin được lưu sau từng bước, có thể dừng và mở lại để làm tiếp.")))}
+ el("p",{class:"mo",style:"margin-top:12px"},"Hạn hoàn thành: trước 14 giờ, ngày 03/01/2027. Thông tin được lưu sau từng bước, có thể dừng và mở lại để làm tiếp.")))}
 const giu=()=>D.nguoi.filter(x=>!BO[x.tt]).concat(D.them);
 function tienDo(b,chu,p){const T=["1. Danh sách","2. Bổ sung","3. Xác nhận"];return el("div",{class:"kin"},el("p",{class:"mo",style:"margin:0"},el("b",{},D.don_vi)),el("p",{class:"mo",style:"margin:0"},T.map((t,i)=>[i?"  ›  ":"",i+1===b?el("b",{style:"color:var(--do2)"},t):t]),chu?" – "+chu:""),el("div",{class:"thanh"},el("i",{style:`width:${p}%`})))}
 
